@@ -192,6 +192,10 @@ public class JavaStreamAPI {
 				.collect(Collectors.toList());
 		System.out.println(list8);
 
+//		At runtime, Comparator.reverseOrder() and Collections.reverseOrder() do the exact same thing—in fact, 
+//		Comparator.reverseOrder() literally calls Collections.reverseOrder() under the hood. However, 
+//		Comparator.reverseOrder() is better for modern Java (Java 8+) because it enforces compile-time type safety.
+		
 		System.out.println("\n------ reduce() ------");
 		int totalBalance = account1.stream().map(value -> value.getBalance()).reduce(0, Integer::sum); // .reduce(0,(a,b)->a+b)
 		System.out.println(totalBalance);
@@ -199,7 +203,8 @@ public class JavaStreamAPI {
 		System.out.println("\n------ collect() Collectors.toList() ------");
 		List<String> names5 = Stream.of("John", "Alice", "Bob").collect(Collectors.toList());
 		System.out.println(names5);
-//		The list returned by Collectors.toList() is not guaranteed by the Collector contract to be a particular List implementation or to have a particular mutability guarantee.
+//		The list returned by Collectors.toList() is not guaranteed by the Collector contract to be a particular List implementation 
+//		or to have a particular mutability guarantee.
 
 		System.out.println("\n------ collect() Collectors.toSet() ------");
 		Set<String> names6 = Stream.of("John", "Alice", "Bob").collect(Collectors.toSet());
